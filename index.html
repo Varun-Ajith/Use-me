@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>don't touch me</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&family=Bebas+Neue&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: none;
+    user-select: none;
+  }
+
+  #cursor {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+
+  #section-label {
+    position: fixed;
+    top: 18px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    z-index: 100;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  #skip-btn {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    z-index: 200;
+    padding: 10px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  #skip-btn:hover { opacity: 0.6; }
+  #skip-btn:active { transform: scale(0.96); }
+
+  .section {
+    width: 100vw; height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── SECTION 1: Touch Me ── */
+  #s1 { background: #0a0a0a; }
+  #touch-btn {
+    position: absolute;
+    padding: 22px 44px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: #0a0a0a;
+    background: #f0f0f0;
+    border: none;
+    cursor: none;
+    transition: transform 0.05s;
+    box-shadow: 6px 6px 0 #ff3366;
+  }
+  #touch-btn:active { transform: scale(0.97); }
+  #touch-count {
+    position: fixed;
+    bottom: 20px; left: 20px;
+    color: #333;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+  #s1 #section-label { color: #f0f0f0; }
+  #s1 #skip-btn { color: #f0f0f0; }
+  #s1 #touch-count { color: #555; }
+  #cursor.s1 { background: #ff3366; }
+
+  /* ── SECTION 2: Useless Clicker ── */
+  #s2 { background: #fff7ed; }
+  #click-core {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: #ff6b35;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    cursor: none;
+    border: none;
+    transition: transform 0.08s, box-shadow 0.08s;
+    box-shadow: 0 0 0 0 #ff6b3555;
+    color: white;
+  }
+  #click-core:active { transform: scale(0.92); box-shadow: 0 0 0 30px #ff6b3500; }
+  #click-number { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1; }
+  #click-label { font-size: 11px; letter-spacing: 3px; opacity: 0.8; text-transform: uppercase; }
+  #click-message { margin-top: 30px; font-size: 14px; color: #7a4019; height: 24px; letter-spacing: 1px; }
+  #s2 #section-label { color: #7a4019; }
+  #s2 #skip-btn { color: #7a4019; }
+  #cursor.s2 { background: #ff6b35; }
+
+  /* ── SECTION 3: Scream Face ── */
+  #s3 { background: #1a0533; }
+  #scream-container { position: relative; }
+  #scream-face {
+    font-size: 120px;
+    position: absolute;
+    cursor: none;
+    transition: none;
+    animation: scream-idle 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #8b00ff88);
+  }
+  @keyframes scream-idle {
+    0%, 100% { transform: rotate(-3deg) scale(1); }
+    50% { transform: rotate(3deg) scale(1.05); }
+  }
+  #scream-msg {
+    color: #cc44ff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 80px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+  #scream-anger { color: #ff44aa; font-size: 11px; letter-spacing: 2px; margin-top: 12px; opacity: 0.6; }
+  #s3 #section-label { color: #cc44ff; }
+  #s3 #skip-btn { color: #cc44ff; }
+  #cursor.s3 { background: #cc44ff; }
+
+  /* ── SECTION 4: Scroll of Shame ── */
+  #s4 { background: #f5f5f0; flex-direction: column; gap: 0; }
+  #typewriter-box {
+    width: min(600px, 90vw);
+    border: 1.5px solid #222;
+    padding: 40px;
+    position: relative;
+    background: white;
+  }
+  #typewriter-box::before {
+    content: 'your brain on the internet';
+    position: absolute;
+    top: -10px; left: 20px;
+    background: white;
+    padding: 0 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #999;
+    text-transform: uppercase;
+  }
+  #typewriter-text {
+    font-family: 'Comic Neue', cursive;
+    font-size: clamp(18px, 4vw, 28px);
+    line-height: 1.6;
+    color: #111;
+    min-height: 120px;
+  }
+  #typewriter-cursor { display: inline-block; width: 3px; height: 1.2em; background: #ff3366; vertical-align: middle; animation: blink 0.7s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  #s4 #section-label { color: #222; }
+  #s4 #skip-btn { color: #222; }
+  #cursor.s4 { background: #ff3366; }
+
+  /* ── SECTION 5: Don't Click The Red ── */
+  #s5 { background: #111; }
+  #game-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: min(400px, 88vw);
+  }
+  .game-tile {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 8px;
+    cursor: none;
+    transition: transform 0.1s;
+  }
+  .game-tile:active { transform: scale(0.9); }
+  .tile-safe { background: #2a2a2a; }
+  .tile-red { background: #ff2244; }
+  #game-score { color: #f0f0f0; font-size: clamp(28px, 6vw, 48px); font-family: 'Bebas Neue', sans-serif; letter-spacing: 4px; margin-bottom: 20px; }
+  #game-msg { color: #555; font-size: 12px; letter-spacing: 2px; margin-top: 16px; text-transform: uppercase; min-height: 20px; }
+  #s5 #section-label { color: #f0f0f0; }
+  #s5 #skip-btn { color: #f0f0f0; }
+  #cursor.s5 { background: #ff2244; }
+
+  /* ── SECTION 6: Drag The Thing ── */
+  #s6 { background: #e8f4f8; }
+  #drag-arena {
+    width: min(500px, 90vw);
+    height: min(400px, 60vh);
+    border: 2px dashed #aac;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    background: white;
+  }
+  #drag-target {
+    width: 80px; height: 80px;
+    background: #2244ff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    cursor: none;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.3;
+    transition: box-shadow 0.2s;
+  }
+  #drag-target.dragging { box-shadow: 0 8px 30px #2244ff55; }
+  #drag-hole {
+    width: 90px; height: 90px;
+    border: 3px dashed #ff3366;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 40px; right: 40px;
+    display: flex; align-items: center; justify-content: center;
+    color: #ff3366;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  #drag-msg { margin-top: 20px; font-size: 13px; color: #334; letter-spacing: 2px; text-transform: uppercase; min-height: 22px; }
+  #s6 #section-label { color: #334; }
+  #s6 #skip-btn { color: #334; }
+  #cursor.s6 { background: #2244ff; }
+
+  /* transitions */
+  #overlay {
+    position: fixed; inset: 0;
+    background: black;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #overlay.active { opacity: 1; pointer-events: all; }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="overlay"></div>
+<span id="section-label"></span>
+
+<!-- Section 1: Touch Me -->
+<div class="section" id="s1" style="display:none">
+  <button id="touch-btn">touch me</button>
+  <div id="touch-count">escaped: 0 times</div>
+  <button id="skip-btn" onclick="nextSection()">next →</button>
+</div>
+
+<!-- Section 2: Useless Clicker -->
+<div class="section" id="s2" style="display:none">
+  <button id="click-core" onclick="doClick()">
+    <div id="click-number">0</div>
+    <div id="click-label">clicks</div>
+  </button>
+  <div id="click-message">tap it. just tap it.</div>
+  <button id="skip-btn" onclick="nextSection()">next →</button>
+</div>
+
+<!-- Section 3: Scream Face -->
+<div class="section" id="s3" style="display:none">
+  <div id="scream-container">
+    <div id="scream-face">😱</div>
+  </div>
+  <div id="scream-msg">you cannot catch it</div>
+  <div id="scream-anger" id="anger-text">it has been fleeing for 0s</div>
+  <button id="skip-btn" onclick="nextSection()">next →</button>
+</div>
+
+<!-- Section 4: Typewriter -->
+<div class="section" id="s4" style="display:none">
+  <div id="typewriter-box">
+    <div id="typewriter-text"><span id="tw-output"></span><span id="typewriter-cursor"></span></div>
+  </div>
+  <button id="skip-btn" onclick="nextSection()" style="position:fixed;bottom:20px;right:20px;">next →</button>
+</div>
+
+<!-- Section 5: Don't Click Red -->
+<div class="section" id="s5" style="display:none">
+  <div id="game-score">SCORE: <span id="gscore">0</span></div>
+  <div id="game-grid"></div>
+  <div id="game-msg">tap the dark ones. NOT the red.</div>
+  <button id="skip-btn" onclick="nextSection()">next →</button>
+</div>
+
+<!-- Section 6: Drag -->
+<div class="section" id="s6" style="display:none">
+  <div id="drag-arena">
+    <div id="drag-target">drag<br>me</div>
+    <div id="drag-hole">drop<br>here</div>
+  </div>
+  <div id="drag-msg">it's not that hard. or is it?</div>
+  <button id="skip-btn" onclick="nextSection()">next →</button>
+</div>
+
+<script>
+const sections = [
+  { id: 's1', label: 'section: touch · me', cursorClass: 's1' },
+  { id: 's2', label: 'section: useless · clicker', cursorClass: 's2' },
+  { id: 's3', label: 'section: you · cannot', cursorClass: 's3' },
+  { id: 's4', label: 'section: brain · rot · text', cursorClass: 's4' },
+  { id: 's5', label: 'section: danger · tiles', cursorClass: 's5' },
+  { id: 's6', label: 'section: drag · race', cursorClass: 's6' },
+];
+
+let currentSection = null;
+let sectionCleanup = null;
+
+const cursor = document.getElementById('cursor');
+const overlay = document.getElementById('overlay');
+const sectionLabel = document.getElementById('section-label');
+
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 10 + 'px';
+  cursor.style.top = e.clientY - 10 + 'px';
+});
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  cursor.style.left = t.clientX - 10 + 'px';
+  cursor.style.top = t.clientY - 10 + 'px';
+}, { passive: true });
+
+function pickSection() {
+  const available = sections.filter(s => s.id !== currentSection);
+  return available[Math.floor(Math.random() * available.length)];
+}
+
+function showSection(sec) {
+  document.querySelectorAll('.section').forEach(el => el.style.display = 'none');
+  const el = document.getElementById(sec.id);
+  el.style.display = 'flex';
+  currentSection = sec.id;
+  cursor.className = sec.cursorClass;
+  sectionLabel.textContent = sec.label;
+  initSection(sec.id);
+}
+
+function nextSection() {
+  if (sectionCleanup) { sectionCleanup(); sectionCleanup = null; }
+  overlay.classList.add('active');
+  setTimeout(() => {
+    const next = pickSection();
+    showSection(next);
+    overlay.classList.remove('active');
+  }, 400);
+}
+
+function initSection(id) {
+  if (id === 's1') initTouchMe();
+  if (id === 's2') initClicker();
+  if (id === 's3') initScream();
+  if (id === 's4') initTypewriter();
+  if (id === 's5') initGame();
+  if (id === 's6') initDrag();
+}
+
+/* ── Section 1: Touch Me ── */
+function initTouchMe() {
+  const btn = document.getElementById('touch-btn');
+  const countEl = document.getElementById('touch-count');
+  let escapes = 0;
+
+  function moveBtn() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const bw = btn.offsetWidth + 40, bh = btn.offsetHeight + 40;
+    const x = Math.random() * (vw - bw) + 20;
+    const y = Math.random() * (vh - bh) + 20;
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+    escapes++;
+    countEl.textContent = `escaped: ${escapes} times`;
+  }
+
+  btn.style.position = 'absolute';
+  btn.style.left = '50%';
+  btn.style.top = '50%';
+  btn.style.transform = 'translate(-50%,-50%)';
+
+  function onEnter() {
+    btn.style.transform = 'none';
+    moveBtn();
+  }
+
+  btn.addEventListener('mouseenter', onEnter);
+  btn.addEventListener('touchstart', onEnter, { passive: true });
+
+  sectionCleanup = () => {
+    btn.removeEventListener('mouseenter', onEnter);
+    btn.removeEventListener('touchstart', onEnter);
+  };
+}
+
+/* ── Section 2: Useless Clicker ── */
+const clickMessages = [
+  'keep going. nothing will happen.',
+  'you have too much time.',
+  'this does literally nothing.',
+  'impressive dedication.',
+  'ok stop.',
+  'no seriously stop.',
+  '...are you ok?',
+  'doctor? phone?',
+  'this is your life now.',
+  'legend. absolute legend.',
+];
+
+function initClicker() {
+  let count = 0;
+  document.getElementById('click-number').textContent = '0';
+  document.getElementById('click-message').textContent = 'tap it. just tap it.';
+}
+
+function doClick() {
+  const num = document.getElementById('click-number');
+  const msg = document.getElementById('click-message');
+  let count = parseInt(num.textContent) + 1;
+  num.textContent = count;
+  if (count % 10 === 0) {
+    msg.textContent = clickMessages[Math.floor(Math.random() * clickMessages.length)];
+  }
+}
+
+/* ── Section 3: Scream Face ── */
+function initScream() {
+  const face = document.getElementById('scream-face');
+  const angerEl = document.getElementById('scream-anger');
+  let startTime = Date.now();
+  face.style.position = 'absolute';
+  face.style.left = '50%';
+  face.style.top = '50%';
+  face.style.transform = 'translate(-50%,-50%)';
+
+  function moveScream() {
+    const vw = window.innerWidth - 160;
+    const vh = window.innerHeight - 200;
+    const x = Math.random() * vw + 40;
+    const y = Math.random() * vh + 60;
+    face.style.left = x + 'px';
+    face.style.top = y + 'px';
+    face.style.transform = 'none';
+    const secs = Math.floor((Date.now() - startTime) / 1000);
+    angerEl.textContent = `it has been fleeing for ${secs}s`;
+  }
+
+  face.addEventListener('mouseenter', moveScream);
+  face.addEventListener('touchstart', moveScream, { passive: true });
+
+  const timer = setInterval(() => {
+    const secs = Math.floor((Date.now() - startTime) / 1000);
+    angerEl.textContent = `it has been fleeing for ${secs}s`;
+  }, 1000);
+
+  sectionCleanup = () => {
+    clearInterval(timer);
+    face.removeEventListener('mouseenter', moveScream);
+    face.removeEventListener('touchstart', moveScream);
+  };
+}
+
+/* ── Section 4: Typewriter ── */
+const brainrotLines = [
+  'bro woke up and chose chaos',
+  'no thoughts. only vibes.',
+  'your attention span is 0.3 seconds and you clicked this link anyway',
+  'rizz level: website',
+  'this page is 100% organic free-range brain rot',
+  'skibidi toilet was a documentary',
+  'the wifi password is "gooutsideplease"',
+  'you just got ratio\'d by a button',
+  'congrats on existing. here is your reward: nothing.',
+  'this website is a cry for help. yours, not mine.',
+  'average screen time: 9 hours. you are the average.',
+  'sigma grindset: touch nothing. achieve nothing.',
+  'npc behavior detected. spawning new dialogue.',
+  'plot twist: this IS the content',
+];
+
+function initTypewriter() {
+  const output = document.getElementById('tw-output');
+  let lineIndex = Math.floor(Math.random() * brainrotLines.length);
+  let charIndex = 0;
+  let currentText = '';
+  let typing = true;
+  let timeout;
+
+  function typeNext() {
+    const line = brainrotLines[lineIndex % brainrotLines.length];
+    if (typing) {
+      if (charIndex < line.length) {
+        currentText += line[charIndex++];
+        output.textContent = currentText;
+        timeout = setTimeout(typeNext, 45 + Math.random() * 40);
+      } else {
+        typing = false;
+        timeout = setTimeout(typeNext, 2400);
+      }
+    } else {
+      if (charIndex > 0) {
+        currentText = currentText.slice(0, -1);
+        charIndex--;
+        output.textContent = currentText;
+        timeout = setTimeout(typeNext, 22);
+      } else {
+        lineIndex++;
+        typing = true;
+        timeout = setTimeout(typeNext, 600);
+      }
+    }
+  }
+
+  typeNext();
+  sectionCleanup = () => clearTimeout(timeout);
+}
+
+/* ── Section 5: Danger Tiles ── */
+function initGame() {
+  const grid = document.getElementById('game-grid');
+  const scoreEl = document.getElementById('gscore');
+  const msgEl = document.getElementById('game-msg');
+  grid.innerHTML = '';
+  let score = 0;
+  let redIndex = -1;
+  let interval;
+
+  function makeGrid() {
+    grid.innerHTML = '';
+    redIndex = Math.floor(Math.random() * 25);
+    for (let i = 0; i < 25; i++) {
+      const tile = document.createElement('button');
+      tile.className = 'game-tile ' + (i === redIndex ? 'tile-red' : 'tile-safe');
+      tile.addEventListener('click', () => {
+        if (i === redIndex) {
+          msgEl.textContent = '💀 GAME OVER. you knew it was red.';
+          score = 0;
+          scoreEl.textContent = '0';
+          clearInterval(interval);
+          setTimeout(() => { msgEl.textContent = 'tap the dark ones. NOT the red.'; makeGrid(); startInterval(); }, 1800);
+        } else {
+          score++;
+          scoreEl.textContent = score;
+          if (score % 5 === 0) msgEl.textContent = `${score} and counting. overachiever.`;
+        }
+      });
+      grid.appendChild(tile);
+    }
+  }
+
+  function startInterval() {
+    interval = setInterval(() => { if (currentSection === 's5') makeGrid(); }, 1600 - Math.min(score * 10, 900));
+  }
+
+  makeGrid();
+  startInterval();
+  sectionCleanup = () => clearInterval(interval);
+}
+
+/* ── Section 6: Drag ── */
+function initDrag() {
+  const arena = document.getElementById('drag-arena');
+  const target = document.getElementById('drag-target');
+  const hole = document.getElementById('drag-hole');
+  const msg = document.getElementById('drag-msg');
+  let dragging = false;
+  let offX = 0, offY = 0;
+  let wins = 0;
+
+  function resetPos() {
+    target.style.left = '50%';
+    target.style.top = '50%';
+    target.style.transform = 'translate(-50%,-50%)';
+  }
+  resetPos();
+
+  function startDrag(x, y) {
+    dragging = true;
+    target.classList.add('dragging');
+    const rect = target.getBoundingClientRect();
+    const arenaRect = arena.getBoundingClientRect();
+    offX = x - rect.left - rect.width / 2;
+    offY = y - rect.top - rect.height / 2;
+    target.style.transform = 'none';
+    target.style.left = (rect.left - arenaRect.left + rect.width / 2) + 'px';
+    target.style.top = (rect.top - arenaRect.top + rect.height / 2) + 'px';
+  }
+
+  function moveDrag(x, y) {
+    if (!dragging) return;
+    const arenaRect = arena.getBoundingClientRect();
+    const nx = x - arenaRect.left - offX;
+    const ny = y - arenaRect.top - offY;
+    target.style.left = Math.max(40, Math.min(arenaRect.width - 40, nx)) + 'px';
+    target.style.top = Math.max(40, Math.min(arenaRect.height - 40, ny)) + 'px';
+  }
+
+  function endDrag(x, y) {
+    if (!dragging) return;
+    dragging = false;
+    target.classList.remove('dragging');
+    const holeRect = hole.getBoundingClientRect();
+    const tRect = target.getBoundingClientRect();
+    const tx = tRect.left + tRect.width / 2;
+    const ty = tRect.top + tRect.height / 2;
+    const hx = holeRect.left + holeRect.width / 2;
+    const hy = holeRect.top + holeRect.height / 2;
+    const dist = Math.hypot(tx - hx, ty - hy);
+    if (dist < 50) {
+      wins++;
+      msg.textContent = `WIN! ${wins} time${wins > 1 ? 's' : ''}. now do it again.`;
+      resetPos();
+      const hw = arena.offsetWidth, hh = arena.offsetHeight;
+      const hx2 = Math.random() * (hw - 120) + 40;
+      const hy2 = Math.random() * (hh - 120) + 40;
+      hole.style.left = hx2 + 'px';
+      hole.style.top = hy2 + 'px';
+      hole.style.right = 'auto';
+      hole.style.bottom = 'auto';
+    } else {
+      msg.textContent = 'so close. try again, buddy.';
+    }
+  }
+
+  target.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
+  document.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+  document.addEventListener('mouseup', e => endDrag(e.clientX, e.clientY));
+  target.addEventListener('touchstart', e => { e.preventDefault(); startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (dragging) { e.preventDefault(); moveDrag(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+  document.addEventListener('touchend', e => { if (dragging) endDrag(e.changedTouches[0].clientX, e.changedTouches[0].clientY); });
+
+  sectionCleanup = () => { dragging = false; };
+}
+
+/* ── Boot ── */
+const shuffled = [...sections].sort(() => Math.random() - 0.5);
+overlay.classList.add('active');
+setTimeout(() => {
+  showSection(shuffled[0]);
+  overlay.classList.remove('active');
+}, 300);
+</script>
+</body>
+</html>
